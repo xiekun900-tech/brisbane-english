@@ -1,0 +1,25 @@
+{
+  "name": "brisbane-english-guide",
+  "version": "1.0.0",
+  "description": "布里斯班英语通 - 学习澳洲日常英语的PWA应用",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'Static site - no build needed'",
+    "deploy": "vercel --prod"
+  },
+  "keywords": [
+    "english",
+    "brisbane",
+    "learning",
+    "pwa",
+    "education",
+    "australian-english"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  }
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>布里斯班生存英语</title>
+    <style>
+        body { font-family: "Helvetica", sans-serif; background-color: #f0f4f8; padding: 20px; text-align: center; }
+        h1 { color: #0056b3; }
+        .card { background: white; padding: 20px; margin: 15px auto; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 400px; cursor: pointer; transition: transform 0.1s; }
+        .card:active { transform: scale(0.98); background-color: #e6f7ff; }
+        .english { font-size: 22px; font-weight: bold; color: #333; margin-bottom: 8px; }
+        .chinese { font-size: 16px; color: #666; }
+        .icon { font-size: 30px; margin-bottom: 10px; display: block; }
+        .tip { font-size: 12px; color: #888; margin-top: 20px; }
+        button { padding: 10px 20px; font-size: 16px; margin: 5px; border-radius: 8px; border: none; background-color: #007bff; color: white; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h1>🐨 布里斯班英语通</h1>
+    <p>点击卡片，听慢速英语</p>
+
+    <div id="content"></div>
+
+    <script>
+        // 布里斯班专属生活场景数据
+        const phrases = [
+            { icon: "🚌", en: "Does this bus go to the City?", zh: "这辆车去市中心吗？" },
+            { icon: "💳", en: "Top up my Go Card, please.", zh: "请给我的交通卡(Go Card)充值。" },
+            { icon: "☕", en: "Can I have a Flat White, please?", zh: "我要一杯小白咖啡（澳式拿铁）。" },
+            { icon: "🛒", en: "Do you need a bag?", zh: "(店员) 您需要袋子吗？" },
+            { icon: "👋", en: "No worries, mate.", zh: "没关系 / 不客气 (澳洲常用)。" },
+            { icon: "🚑", en: "I need to see a doctor.", zh: "我需要看医生。" },
+            { icon: "📍", en: "Where is the train station?", zh: "火车站哪里？" }
+        ];
+
+        const container = document.getElementById('content');
+
+        phrases.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'card';
+            div.innerHTML = `<span class="icon">${item.icon}</span><div class="english">${item.en}</div><div class="chinese">${item.zh}</div>`;
+            
+            // 点击发音功能
+            div.onclick = () => {
+                const utterance = new SpeechSynthesisUtterance(item.en);
+                utterance.lang = 'en-AU'; // 设置为澳洲口音（如果设备支持）
+                utterance.rate = 0.7; // 0.7倍速，慢速朗读
+                window.speechSynthesis.speak(utterance);
+            };
+            
+            container.appendChild(div);
+        });
+    </script>
+    
+    <p class="tip">提示：请调大手机/电脑音量</p>
+</body>
+</html>
